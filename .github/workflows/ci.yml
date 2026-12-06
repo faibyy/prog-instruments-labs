@@ -1,7 +1,11 @@
 name: CI
+
 on:
+  push:
+    branches: [ lab1 ]
   pull_request:
     branches: [ lab1 ]
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -15,4 +19,8 @@ jobs:
       - run: ruff format --check lab_1/
       - run: pyright lab_1/
       - run: |
-          if [ -d lab_1/tests ]; then pytest lab_1/tests -v; else echo "No tests"; fi
+          if [ -d "lab_1/tests" ]; then
+            pytest lab_1/tests -v
+          else
+            echo "No tests found, skipping"
+          fi
